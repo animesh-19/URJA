@@ -1,0 +1,47 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f8f8f8;
+}
+
+header {
+    background-color: #e0e0e0;
+    padding: 10px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
+}
+
+.welcome {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    margin-top: 50px;
+    font-size: 2.5em;
+}
+
+.photo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    background-color: #ccc;
+    margin: 20px;
+}
+
+.photo {
+    font-size: 1.5em;
+}
+
+.auth-buttons {
+    text-align: center;
+}
+
+.auth-buttons button {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 1em;
+}

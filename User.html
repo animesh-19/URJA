@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f3f4f6;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+            --accent-color: #58afc5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-primary);
+            padding: 16px 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .logo {
+            color: var(--text-primary);
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .navbar ul li {
+            margin: 0 15px;
+        }
+
+        .navbar ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .navbar ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .navbar ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .navbar ul li a:hover:after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Dark mode toggle in navbar */
+        .dark-mode-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-left: 20px;
+            color: var(--text-secondary);
+        }
+
+        /* Profile Container */
+        .profile-wrapper {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-header {
+            margin-bottom: 24px;
+        }
+
+        .profile-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .profile-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .profile-container {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .profile-cover {
+            height: 150px;
+            background: linear-gradient(120deg, var(--accent-color), var(--primary-color));
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--accent-color);
+            position: absolute;
+            bottom: -60px;
+            left: 40px;
+            border: 4px solid var(--bg-primary);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .profile-content {
+            padding: 80px 40px 40px;
+        }
+
+        .profile-info-section {
+            margin-bottom: 32px;
+        }
+
+        .profile-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-info-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .profile-info-item {
+            margin-bottom: 16px;
+        }
+
+        .profile-info-item label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .profile-info-item p {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .profile-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 20px;
+            }
+            
+            .navbar-menu {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-primary);
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                flex-direction: column;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 99;
+            }
+            
+            .navbar-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .navbar ul {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .navbar ul li {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .profile-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-content {
+                padding: 80px 20px 30px;
+            }
+            
+            .profile-avatar {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-user-circle"></i>
+            MyProfile
+        </div>
+        
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <ul class="navbar-menu">
+            <li><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="About.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="Blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+            <li><a href="#"><i class="fas fa-comment"></i> Feedback</a></li>
+            <li><a href="Contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="setting.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+        
+        <div class="dark-mode-toggle" id="dark-mode-toggle-btn">
+            <i class="fas fa-moon"></i>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <div class="profile-wrapper">
+        <div class="profile-header">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account settings</p>
+        </div>
+        
+        <div class="profile-container">
+            <div class="profile-cover"></div>
+            <div class="profile-avatar">👤</div>
+            
+            <div class="profile-content">
+                <div class="profile-info-section">
+                    <div class="profile-info-header">
+                        <h2>Personal Information</h2>
+                    </div>
+                    
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item">
+                            <label>Full Name</label>
+                            <p>Srijan Rijal</p>
+                        </div>
+                        
+                        <div class="profile-info-item">
+                            <label>Email Address</label>
+                            <p>Srijan@example.com</p>
+                        </div>
+                        
+                        <div class="profile-info-item">
+                            <label>Phone Number</label>
+                            <p>+123 456 7890</p>
+                        </div>
+                        
+                        <div class="profile-info-item">
+                            <label>Address</label>
+                            <p>123 Main Street, City, Country</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-info-section">
+                    <div class="profile-info-header">
+                        <h2>Account Security</h2>
+                    </div>
+                    
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item">
+                            <label>Password</label>
+                            <p>••••••••</p>
+                        </div>
+                        
+                        <div class="profile-info-item">
+                            <label>Last Password Change</label>
+                            <p>January 15, 2025</p>
+                        </div>
+                        
+                        <div class="profile-info-item">
+                            <label>Two-Factor Authentication</label>
+                            <p>Not Enabled</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <a href="settings.html" class="btn btn-secondary">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

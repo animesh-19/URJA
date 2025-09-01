@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URJA - Feedback</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background-color: #f5f9fc;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    label {
+      font-weight: 500;
+      margin-top: 10px;
+    }
+    
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    
+    button {
+      margin-top: 15px;
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    
+    button:hover {
+      background: linear-gradient(135deg, #5b86e5, #36d1dc);
+    }
+    
+    .feedback-section {
+      margin-top: 30px;
+    }
+    
+    .feedback-list {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 5px;
+    }
+    
+    .feedback-item {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .feedback-item:last-child {
+      border-bottom: none;
+    }
+    
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+    
+    .success {
+      color: green;
+      font-size: 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Give Your Feedback</h2>
+    <form id="feedbackForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" required>
+      <span class="error" id="nameError"></span>
+      
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" required>
+      <span class="error" id="emailError"></span>
+      
+      <label for="feedback">Your Feedback</label>
+      <textarea id="feedback" name="feedback" rows="5" required></textarea>
+      <span class="error" id="feedbackError"></span>
+      
+      <button type="submit">Submit Feedback</button>
+      <p class="success" id="successMessage" style="display:none;">Feedback submitted successfully!</p>
+    </form>
+    
+    <div class="feedback-section">
+      <h2>User Feedback</h2>
+      <div class="feedback-list" id="feedbackList">
+        <div class="feedback-item"><strong>Alice:</strong> Great platform, very user-friendly! <button onclick="deleteFeedback(this)">❌</button></div>
+        <div class="feedback-item"><strong>Bob:</strong> The UI is smooth and well-designed. Keep it up! <button onclick="deleteFeedback(this)">❌</button></div>
+        <div class="feedback-item"><strong>Charlie:</strong> I love how easy it is to navigate through the website. <button onclick="deleteFeedback(this)">❌</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      let name = document.getElementById('name').value.trim();
+      let email = document.getElementById('email').value.trim();
+      let feedback = document.getElementById('feedback').value.trim();
+      
+      document.getElementById('nameError').textContent = name ? '' : 'Name is required';
+      document.getElementById('emailError').textContent = email ? '' : 'Email is required';
+      document.getElementById('feedbackError').textContent = feedback ? '' : 'Feedback is required';
+      
+      if (name && email && feedback) {
+        let feedbackList = document.getElementById('feedbackList');
+        let feedbackItem = document.createElement('div');
+        feedbackItem.className = 'feedback-item';
+        feedbackItem.innerHTML = <strong>${name}:</strong> ${feedback} <button onclick="deleteFeedback(this)">❌</button>;
+        feedbackList.appendChild(feedbackItem);
+        
+        document.getElementById('successMessage').style.display = 'block';
+        setTimeout(() => document.getElementById('successMessage').style.display = 'none', 3000);
+        document.getElementById('feedbackForm').reset();
+      }
+    });
+    
+    function deleteFeedback(button) {
+      button.parentElement.remove();
+    }
+  </script>
+</body>
+</html>
